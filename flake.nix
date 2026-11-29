@@ -22,11 +22,12 @@
     };
   };
 
-  outputs = inputs@{ self, nixpkgs, mangowm, noctalia, home-manager, ... }: {
+  outputs = inputs@{ self, nixpkgs, mangowm, noctalia, home-manager, luciole, ... }: {
     nixosConfigurations.nixos = nixpkgs.lib.nixosSystem {
       system = "x86_64-linux";
       specialArgs = { inherit inputs; };
       modules = [
+        luciole.nixosModules.default
         ./configuration.nix
         home-manager.nixosModules.home-manager
         {

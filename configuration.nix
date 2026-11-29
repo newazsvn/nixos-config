@@ -276,10 +276,6 @@
   }
   '';   
 
-  # service for thunar
-  services.gvfs.enable = true;
-  services.tumbler.enable = true;
-
   # for driving wheel
    # Enable uinput subsystem for gaming controllers
    hardware.uinput.enable = true;
