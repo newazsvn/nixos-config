@@ -232,9 +232,6 @@
     # Applications
     firefox
     microsoft-edge
-    thunar
-    thunar-archive-plugin
-    thunar-volman
     file-roller
     tumbler
 
