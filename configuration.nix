@@ -192,6 +192,12 @@
   # Allow unfree packages
   nixpkgs.config.allowUnfree = true;
 
+  # game record
+  programs.gpu-screen-recorder = {
+    enable = true;
+    ui.enable = true; # For overlay
+  };
+
   # System packages
   environment.systemPackages = with pkgs; [
     # System & Core Utilities
