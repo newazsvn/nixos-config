@@ -14,6 +14,8 @@
       inputs.nixpkgs.follows = "nixpkgs";
     };
 
+    luciole.url = "github:noctalia-dev/luciole";
+
     home-manager = {
       url = "github:nix-community/home-manager";
       inputs.nixpkgs.follows = "nixpkgs";
@@ -31,12 +33,6 @@
           environment.systemPackages = [
             mangowm.packages.x86_64-linux.default
           ];
-          home-manager.users.newaj = {
-            home.sessionVariables.PATH = "$HOME/.cargo/bin";
-            home.shellInit = ''
-              export PATH="$HOME/.cargo/bin:$PATH"
-            '';   
-          };
         }
       ];
     };

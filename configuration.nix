@@ -8,7 +8,6 @@
   imports =
     [ # Include the results of the hardware scan.
       ./hardware-configuration.nix
-      
     ];
 
   # Configure Home Manager for user newaj
@@ -24,10 +23,16 @@
         enable = true;
       };
 
+      home.sessionPath = [ "$HOME/.cargo/bin" ];
+      
       # Required dummy state version for Home Manager
       home.stateVersion = "26.05"; # Or your current NixOS version
     };
   };
+
+  # Licole file manager
+  programs.luciole.enable = true;
+  services.gvfs.enable = true;
 
  
   # Enable MangoWM window manager
@@ -226,6 +231,7 @@
 
     # Applications
     firefox
+    microsoft-edge
     thunar
     thunar-archive-plugin
     thunar-volman
@@ -255,6 +261,20 @@
     evtest           # Low-level input event debugger
     linuxConsoleTools # Provides jstest / evdev calibration tools
   ];
+
+  # policy for edge debloat
+  environment.etc."opt/edge/policies/managed/debloat.json".text = ''
+  {
+    "MetricsReportingEnabled": false,
+    "SentCrispReportsEnabled": false,
+    "HubsSidebarEnabled": false,
+    "EdgeShoppingAssistantEnabled": false,
+    "Microsoft365CopilotChatIconEnabled": false,
+    "M365LinksAutoOpenCopilotEnabled": false,
+    "EdgeOpenInSidebarEnabled": false,
+    "EdgeSidebarCustomizeEnabled": false
+  }
+  '';   
 
   # service for thunar
   services.gvfs.enable = true;
